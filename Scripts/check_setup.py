@@ -1,5 +1,5 @@
 """Check that this computer and one client are ready before any list is run.
-python Tools/check_setup.py ["<client>"]"""
+python Scripts/check_setup.py ["<client>"]"""
 import importlib.util, os, re, sys
 from common import ALIASES, client_dir, config, extra_names, slurp
 bad, look = [], []

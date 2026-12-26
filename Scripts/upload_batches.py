@@ -1,5 +1,5 @@
 """Step 8. Write the people to upload as batches of 100, only if this exact file passed check_list.py --proof.
-python Tools/upload_batches.py "<client>" "<list>" """
+python Scripts/upload_batches.py "<client>" "<list>" """
 import json, os, shutil, sys
 from common import config, extra_names, file_hash, final, read, slurp, stop, work
 if len(sys.argv) != 3: raise SystemExit(__doc__)

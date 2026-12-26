@@ -2,7 +2,7 @@
 
 Status: **draft**. Change to **locked** when the user approves.
 
-The shape below works. Replace each part marked [FILL IN], then read `Rules/copywriting.md` and test every mix.
+The shape below works. Replace each part marked [FILL IN], then read `Playbook/copywriting.md` and test every mix.
 
 ## Email 1, day 0
 

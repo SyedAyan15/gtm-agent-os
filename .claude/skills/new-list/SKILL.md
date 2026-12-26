@@ -9,12 +9,12 @@ Input: $ARGUMENTS
 
 You lead the agents. You start them, check their files and keep the user informed in short, plain updates. Agents cannot ask the user anything, so questions come from you.
 
-**Before you start:** `python Tools/check_setup.py "<client>"` must say READY. If not, finish `/new-client`. If the client or list name is missing, work it out or ask. A list name looks like `US - Google`.
+**Before you start:** `python Scripts/check_setup.py "<client>"` must say READY. If not, finish `/new-client`. If the client or list name is missing, work it out or ask. A list name looks like `US - Google`.
 
 | Step | Who | Must be true before moving on |
 |---|---|---|
 | 1 | `list-prep` | Everyone is in `contacts.csv`, compared with all earlier campaigns |
-| 2 | You run `python Tools/read_websites.py "<client>" "<list>"`, then one `website-researcher` per batch | Every company has one verdict |
+| 2 | You run `python Scripts/read_websites.py "<client>" "<list>"`, then one `website-researcher` per batch | Every company has one verdict |
 | 3 | `web-researcher`, on everything that is not a clear FIT, plus the FITs the first agents were least sure of | Every id you sent has a row in a `second-look` file |
 | 4 | `contact-filter`, one only | Everyone at a FIT company is KEEP or DROP |
 | 5 | `name-normalizer`, one only | Every company with people to keep has a short name |

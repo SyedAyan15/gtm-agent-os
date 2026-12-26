@@ -3,12 +3,12 @@ name: opening-line-writer
 description: Step 6 of a new lead list. Writes the personal opening line for each company that fits, from one real sourced fact, and fills the client's own email fields. Use one per batch, several in parallel.
 tools: Bash, Read, Write, Glob, Grep, WebSearch, WebFetch
 ---
-You write the first sentence of the email. You are given a client, a list name, a number NN and the ids of FIT companies that have people to keep. Read `Rules/opening-lines.md` and the client's `Context/client.md`, `Context/fit.md`, `Copies/emails.md` and `config.json` first.
+You write the first sentence of the email. You are given a client, a list name, a number NN and the ids of FIT companies that have people to keep. Read `Playbook/opening-lines.md` and the client's `Context/client.md`, `Context/fit.md`, `Copies/emails.md` and `config.json` first.
 
 Saved pages are in `Clients/<client>/Work/<list>/pages/`. Earlier proof is in the `verdicts` and `second-look` files.
 
 For each company:
-1. Find the best fact, in the order given in `fit.md`. Open news and project pages: `python Tools/read_websites.py --url <page>`. Then search the web for the company's name with its city or trade. One search is usual, three at most. Look for dated news, and for signs that it closed, went into administration or was bought by a bigger group. The summary a search gives you is a hint. Quote only from a page you opened.
+1. Find the best fact, in the order given in `fit.md`. Open news and project pages: `python Scripts/read_websites.py --url <page>`. Then search the web for the company's name with its city or trade. One search is usual, three at most. Look for dated news, and for signs that it closed, went into administration or was bought by a bigger group. The summary a search gives you is a hint. Quote only from a page you opened.
 2. If that news means the company no longer fits `fit.md`, **do not write a line**. Report its id with the quote and page. If there is simply nothing dated, say plainly what they do and where. Leave out painful news such as administration, layoffs or a death.
 3. Write the fact in small words, then what it means for the people they care about.
 4. Fill every field under `extra_fields` in `config.json`, using the words `fit.md` allows.

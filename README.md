@@ -28,14 +28,14 @@ You need Claude Code, Python 3.9 or newer, and Git. On Windows, install [Git for
 git clone https://github.com/SyedAyan15/gtm-agent-os.git
 cd gtm-agent-os
 python -m pip install -r requirements.txt
-python Tools/check_setup.py
+python Scripts/check_setup.py
 ```
 
 On a Mac or Linux, the command may be `python3`.
 
 **Connect Smartlead.** In Claude, open Settings, then Connectors, and add a custom connector named `Smartlead` with the address `https://mcp.smartlead.ai/mcp`. Sign in when asked. Details are in the [Smartlead guide](https://helpcenter.smartlead.ai/en/articles/468-how-to-connect-smartlead-with-claude). Never put an API key in this folder.
 
-Without Smartlead, everything up to the final CSV still works. See [Rules/smartlead.md](Rules/smartlead.md).
+Without Smartlead, everything up to the final CSV still works. See [Playbook/smartlead.md](Playbook/smartlead.md).
 
 ## Use it
 Open the folder in Claude Code.
@@ -57,15 +57,22 @@ The CSV needs a first name, last name, job title, work email, company name and w
 ## What is in here
 | Folder | What it holds |
 |---|---|
-| [Rules](Rules/) | How to research, write, name, choose people and build campaigns. The same for every client |
-| `Clients/<name>/Context` | The client: what they sell, who fits, campaign settings |
-| `Clients/<name>/Copies` | Their emails |
-| `Clients/<name>/Data` | Final files only, one for each campaign |
-| `Clients/<name>/Work` | Everything in progress: website text, proof, and who was left out and why |
-| `Clients/<name>/config.json` | Their email fields, line length and other settings |
-| [Clients/_example](Clients/_example/) | A made-up client, to show the level of detail |
-| [Tools](Tools/) | Scripts that read websites, count, check and compare. They never decide who fits |
-| [tests](tests/) | Automatic tests for the tools |
+| [Clients](Clients/) | One folder for each client: who they are, their emails and their lead lists |
+| [Playbook](Playbook/) | How the agents research, write, name, choose people and build campaigns. The same for every client |
+| [Scripts](Scripts/) | Small programs that read websites, count, check and compare. They never decide who fits |
+| [.claude](.claude/) | The ten agents, the two commands, and the guard that stops accidental sending. Claude Code needs this exact name |
+
+Inside each client's folder:
+
+| Folder | What it holds |
+|---|---|
+| `Context` | What the client sells, who fits, campaign settings |
+| `Copies` | Their emails |
+| `Data` | Final files only, one for each campaign |
+| `Work` | Everything in progress: website text, proof, and who was left out and why |
+| `config.json` | Their email fields, line length and other settings |
+
+See the [example client](Clients/example-client/) for a filled-in one.
 
 ## What keeps the quality high
 - **No proof, no entry.** Every company kept has a quote from a real page. LinkedIn and databases are refused as proof.
@@ -75,7 +82,7 @@ The CSV needs a first name, last name, job title, work email, company name and w
 - **Only checked files are uploaded.** If the file changes after the check, the upload is refused.
 - **No accidental sending.** A guard blocks the tools that start, stop or delete campaigns.
 
-[Rules/lessons.md](Rules/lessons.md) lists the real mistakes behind these.
+[Playbook/lessons.md](Playbook/lessons.md) lists the real mistakes behind these.
 
 ## Client data stays private
 Client folders hold names and emails, so Git ignores everything in `Clients/` except the template and the example. That also means **they are not backed up by Git**. Back them up somewhere private. Follow the email and privacy laws of the countries you send to.
@@ -85,7 +92,7 @@ Client folders hold names and emails, so Git ignores everything in `Clients/` ex
 - Some websites block automated reading. The agents respect that and use other public pages.
 - The agents are careful, not perfect. Read the five sample emails before you start a campaign.
 
-## Check the tools
+## Check the scripts
 ```
-python -m unittest discover -s tests
+python -m unittest discover -s Scripts/tests
 ```

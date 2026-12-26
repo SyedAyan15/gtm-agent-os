@@ -29,4 +29,4 @@ The client's `Context/campaigns.md` can change any of these.
 - Only mailboxes that can send and have finished warming up are attached.
 
 ## Using another sending tool
-Everything up to the final file in `Data` works without Smartlead. Import that CSV by hand and map `Final Email`, `Clean First Name`, `Clean Last Name`, `Clean Company Name`, `Opening Line` and the client's own fields. Then export the campaign and run `Tools/compare_campaign.py` on it. The export needs the columns `email`, `first_name`, `last_name`, `company_name` and `custom_fields`, or one column for each field.
+Everything up to the final file in `Data` works without Smartlead. Import that CSV by hand and map `Final Email`, `Clean First Name`, `Clean Last Name`, `Clean Company Name`, `Opening Line` and the client's own fields. Then export the campaign and run `Scripts/compare_campaign.py` on it. The export needs the columns `email`, `first_name`, `last_name`, `company_name` and `custom_fields`, or one column for each field.

@@ -1,5 +1,5 @@
 """Step 7a. Join the agents' answers into one final file. Refuses if any company or person was skipped.
-python Tools/build_final.py "<client>" "<list>" [--replace]"""
+python Scripts/build_final.py "<client>" "<list>" [--replace]"""
 import collections, json, os, re, sys
 from common import ADDED, DIRECTORIES, VERDICTS, config, domain, extra_names, final, on, parts, read, stop, work, write
 A = [x for x in sys.argv[1:] if x != '--replace']

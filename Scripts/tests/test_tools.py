@@ -1,6 +1,6 @@
 """Runs the whole pipeline on made-up companies served from this computer. No internet needed."""
 import csv, functools, http.server, json, os, re, shutil, subprocess, sys, tempfile, threading, unittest
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TOOLS = os.path.join(ROOT, 'Tools'); sys.path.insert(0, TOOLS)
+TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ROOT = os.path.dirname(TOOLS); sys.path.insert(0, TOOLS)
 import common
 LINE = 'You are opening a fourth restaurant in Leeds in March, and I imagine managers want the first rota sorted before the doors open.'
 QUOTE = 'Our fourth restaurant opens in Leeds in March'
@@ -26,7 +26,7 @@ class Pipeline(unittest.TestCase):
         threading.Thread(target=self.s.serve_forever, daemon=True).start(); self.addCleanup(self.s.server_close); self.addCleanup(self.s.shutdown)
         self.url = f'http://127.0.0.1:{self.s.server_port}/news.html'
         self.ok('new_client.py', 'Acme')
-        d = self.d = os.path.join(self.clients, 'Acme'); shutil.rmtree(d); shutil.copytree(os.path.join(ROOT, 'Clients', '_example'), d)
+        d = self.d = os.path.join(self.clients, 'Acme'); shutil.rmtree(d); shutil.copytree(os.path.join(ROOT, 'Clients', 'example-client'), d)
         self.w = os.path.join(d, 'Work', 'L'); self.csv = os.path.join(self.t, 'leads.csv')
         P = lambda f, l, e, c, w, t='Director', m='google': {'First Name': f, 'Last Name': l, 'Job Title': t, 'Work Email': e, 'Company': c, 'Website': w, 'Email Provider': m}
         save(self.csv, [P('DANA', 'Whitlock', 'dana@kettle.test', 'Copper Kettle Ltd', 'https://www.kettle.test/home'),
@@ -126,7 +126,7 @@ class Pipeline(unittest.TestCase):
 
     def test_setup_check(self):
         self.ok('check_setup.py'); self.assertIn('READY', self.ok('check_setup.py', 'Acme'))
-        self.ok('new_client.py', 'Fresh Co'); self.refuses('[FILL IN]', 'check_setup.py', 'Fresh Co'); self.refuses('already exists', 'new_client.py', 'Fresh Co')
+        self.ok('new_client.py', 'Fresh Co'); self.refuses('[FILL IN]', 'check_setup.py', 'Fresh Co'); self.refuses('already exists', 'new_client.py', 'Fresh Co'); self.refuses('used by this project', 'new_client.py', 'example-client')
         p = os.path.join(self.d, 'Copies', 'emails.md'); put(p, slurp(p).replace('{{Audience}}', '{{Audiance}}', 1))
         self.refuses('Audiance', 'check_setup.py', 'Acme')
 
@@ -144,7 +144,7 @@ class Project(unittest.TestCase):
         cmd = g['hooks'][0]['command']; self.assertTrue(cmd.startswith("echo '") and cmd.endswith("'")); self.assertEqual(json.loads(cmd[6:-1])['hookSpecificOutput']['permissionDecision'], 'deny')
     def test_links_and_dashes(self):
         for base, dirs, fs in os.walk(ROOT):
-            dirs[:] = [x for x in dirs if x not in ('.git', 'Work', '.venv', 'venv') and not (base.endswith('Clients') and not x.startswith('_'))]
+            dirs[:] = [x for x in dirs if x not in ('.git', 'Work', '.venv', 'venv') and not (base.endswith('Clients') and x not in ('example-client', 'new-client-template'))]
             for f in fs:
                 if not f.endswith('.md'): continue
                 s = slurp(os.path.join(base, f)); self.assertNotIn('\u2014', s, f)

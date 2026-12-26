@@ -1,7 +1,7 @@
 # Campaigns
 
 ## Settings for this client
-Everything not listed here follows `Rules/smartlead.md`.
+Everything not listed here follows `Playbook/smartlead.md`.
 
 | Setting | Value |
 |---|---|

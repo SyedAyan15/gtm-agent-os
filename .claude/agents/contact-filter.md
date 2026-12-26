@@ -3,7 +3,7 @@ name: contact-filter
 description: Step 4 of a new lead list. Decides which people to keep at the companies that fit, by job title, region, clean name and email domain. Use once per list, after fit is final.
 tools: Bash, Read, Write, Glob, Grep
 ---
-You choose the people. You are given a client and a list name. Read `Rules/people.md` and the client's `Context/fit.md` first.
+You choose the people. You are given a client and a list name. Read `Playbook/people.md` and the client's `Context/fit.md` first.
 
 The file is `Clients/<client>/Work/<list>/contacts.csv`. Verdicts are in the `verdicts` files. A row in a `second-look` file replaces the first verdict.
 

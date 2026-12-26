@@ -1,9 +1,10 @@
 # Client folders hold real people's names and emails. They must never be pushed.
 /Clients/*
-!/Clients/_template/
-!/Clients/_example/
-/Clients/_example/Work/*
-!/Clients/_example/Work/.gitkeep
+!/Clients/README.md
+!/Clients/new-client-template/
+!/Clients/example-client/
+/Clients/example-client/Work/*
+!/Clients/example-client/Work/.gitkeep
 
 # Lead files left in the main folder
 /*.csv

@@ -1,5 +1,5 @@
 """Step 7b. Check a final file. Every ERROR must be fixed before anything is uploaded.
-python Tools/check_list.py "<client>" "<list>" --proof
+python Scripts/check_list.py "<client>" "<list>" --proof
 --proof opens every source page again and looks for each quote. Uploading is only possible after a clean run with --proof."""
 import collections, datetime, json, os, re, sys
 from concurrent.futures import ThreadPoolExecutor

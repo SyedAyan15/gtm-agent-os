@@ -1,5 +1,5 @@
 {
-  "client": "_example",
+  "client": "example-client",
   "extra_fields": [
     {"name": "Audience", "what": "Who feels a bad rota first. One of: managers, staff, owners."},
     {"name": "Company Type", "what": "Plural and lowercase. One of: restaurant groups, cafe groups, pub groups, hotel groups."}

@@ -1,5 +1,5 @@
 """Step 9. Compare what is in the sending tool with the final file, person by person and field by field.
-python Tools/compare_campaign.py "<client>" "<list>" "<export file>" """
+python Scripts/compare_campaign.py "<client>" "<list>" "<export file>" """
 import json, sys
 from common import config, export_rows, extra_names, final, read
 if len(sys.argv) != 4: raise SystemExit(__doc__)

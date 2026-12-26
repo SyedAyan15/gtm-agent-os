@@ -1,4 +1,4 @@
-# Tools
+# Scripts
 
 Run from the project folder. The agents run these for you.
 
@@ -13,5 +13,6 @@ Run from the project folder. The agents run these for you.
 | `upload_batches.py` | Prepares the upload, only for a file that passed the check |
 | `compare_campaign.py` | Compares a campaign export with the final file |
 | `common.py` | Shared parts used by the others |
+| `tests/` | Automatic tests for these scripts. Only needed if you change one |
 
 They read, count and compare. They never decide whether a company fits.

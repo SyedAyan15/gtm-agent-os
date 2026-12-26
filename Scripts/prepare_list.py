@@ -1,5 +1,5 @@
 """Step 1. Turn a raw lead CSV into companies, contacts and batches.
-python Tools/prepare_list.py "<client>" "<raw.csv>" "<list>" --older <export> [<export> ...]
+python Scripts/prepare_list.py "<client>" "<raw.csv>" "<list>" --older <export> [<export> ...]
   --first-campaign   use instead of --older when nobody was ever contacted for this client
   --provider NAME    keep only one mailbox type: google, microsoft or other
   --batch N          companies per batch (default 25)"""

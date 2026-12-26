@@ -1,7 +1,7 @@
 """Step 2. Open every company website and save the text of its most useful pages.
-python Tools/read_websites.py "<client>" "<list>"    reads every company in the list, skipping those already saved
-python Tools/read_websites.py --url <page> ...       prints single pages
-python Tools/read_websites.py --links <page>         prints every link on a page, to find better pages
+python Scripts/read_websites.py "<client>" "<list>"    reads every company in the list, skipping those already saved
+python Scripts/read_websites.py --url <page> ...       prints single pages
+python Scripts/read_websites.py --links <page>         prints every link on a page, to find better pages
 A site that refuses automated reading is recorded as an error. Nothing here works around it."""
 import collections, json, os, re, sys, time
 from concurrent.futures import ThreadPoolExecutor
