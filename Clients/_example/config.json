@@ -1,0 +1,17 @@
+{
+  "client": "_example",
+  "extra_fields": [
+    {"name": "Audience", "what": "Who feels a bad rota first. One of: managers, staff, owners."},
+    {"name": "Company Type", "what": "Plural and lowercase. One of: restaurant groups, cafe groups, pub groups, hotel groups."}
+  ],
+  "line": {
+    "min_words": 12,
+    "max_words": 28,
+    "must_include_field": "Audience",
+    "banned_phrases": ["culinary", "foodie"]
+  },
+  "company_name": {"max_words": 2, "lowercase": true},
+  "page_words": ["restaurants", "our-sites", "venues", "opening"],
+  "max_people_per_company": null,
+  "columns": {}
+}

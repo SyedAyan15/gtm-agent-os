@@ -1,0 +1,26 @@
+{
+  "client": "[FILL IN]",
+  "extra_fields": [
+    {
+      "name": "Audience",
+      "what": "[FILL IN: who the prospect serves or answers to, in one plural word, such as buyers, patients or managers. Used in the emails and in the opening line.]"
+    },
+    {
+      "name": "Company Type",
+      "what": "[FILL IN: what kind of company the prospect is, plural and lowercase, such as dental clinics or home builders.]"
+    }
+  ],
+  "line": {
+    "min_words": 12,
+    "max_words": 28,
+    "must_include_field": "Audience",
+    "banned_phrases": []
+  },
+  "company_name": {
+    "max_words": 2,
+    "lowercase": true
+  },
+  "page_words": [],
+  "max_people_per_company": null,
+  "columns": {}
+}

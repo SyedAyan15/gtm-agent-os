@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__.*__(update_campaign_status|bulk_update_campaign_status|delete_campaign|delete_campaign_lead|send_campaign_email_thread)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Blocked by this project. A person starts, sends and deletes campaigns inside the sending tool. Tell the user what to press instead of trying another way.\"}}'"
+          }
+        ]
+      }
+    ]
+  }
+}

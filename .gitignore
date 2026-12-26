@@ -1,0 +1,18 @@
+# Client folders hold real people's names and emails. They must never be pushed.
+/Clients/*
+!/Clients/_template/
+!/Clients/_example/
+/Clients/_example/Work/*
+!/Clients/_example/Work/.gitkeep
+
+.mcp.json
+.env
+.env.*
+*.local.json
+CLAUDE.local.md
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+Thumbs.db
