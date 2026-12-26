@@ -12,10 +12,10 @@ Agents decide from this page. Make it so clear that two people would give the sa
 [FILL IN: each kind that looks close but does not fit. Include suppliers, consultants, agencies, software for the same industry, and competitors of the client. Say why.]
 
 ## Hard cases
-[FILL IN: how to decide mixed companies. For example: "Runs restaurants and also franchises: FIT if it runs three or more itself." Add new ones as they come up.]
+[FILL IN: how to decide mixed companies. For example: "Runs restaurants and also franchises: FIT if it runs three or more itself." Say what to do with a small brand owned by a big group. Add new ones as they come up.]
 
 ## Region and size
-[FILL IN: countries or cities, and any size limit.]
+[FILL IN: countries or cities, and any size limit. Anything outside is NOT.]
 
 ## People to keep
 [FILL IN: roles that decide on this or feel the problem.]

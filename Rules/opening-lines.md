@@ -44,4 +44,4 @@ One "no" means rewrite it.
 
 ## Across a list
 - Vary the wording. If many lines end the same way, rewrite some.
-- At a company with many contacts, write two or three different true lines so colleagues do not receive the same one.
+- At a company with 3 to 5 people write two different true lines, and with 6 or more write three, so colleagues do not receive the same one.

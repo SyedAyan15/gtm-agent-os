@@ -7,7 +7,7 @@ You choose the people. You are given a client and a list name. Read `Rules/peopl
 
 The file is `Clients/<client>/Work/<list>/contacts.csv`. Verdicts are in the `verdicts` files. A row in a `second-look` file replaces the first verdict.
 
-1. For people at FIT companies, read each title and set `decision` to KEEP or DROP. Give a short `reason` for every DROP.
+1. For people at FIT companies, read each title and set `decision` to KEEP or DROP. Give a short `reason` for every DROP. If a title is in neither list in `fit.md`, ask whether this person decides on the offer or feels the problem every week. Yes is KEEP.
 2. Rows already marked DROP stay dropped.
 3. Settle every `flag` on people you keep, and write how in `flag_settled`. The final file is refused otherwise.
    - Email domain differs from the website: keep only if that domain also belongs to this company.
@@ -21,4 +21,4 @@ Edit `contacts.csv` in place with Python's csv module (`utf-8-sig`), keeping eve
 
 Decide each title by reading it. A keyword list drops good people.
 
-Report: kept, dropped and the main reasons, the judgement calls, and any fitting company left with nobody.
+Report: kept, dropped and the main reasons, the judgement calls, titles that `fit.md` should mention, and any fitting company left with nobody.

@@ -5,6 +5,11 @@
 /Clients/_example/Work/*
 !/Clients/_example/Work/.gitkeep
 
+# Lead files left in the main folder
+/*.csv
+/*.xlsx
+/*.json
+
 .mcp.json
 .env
 .env.*

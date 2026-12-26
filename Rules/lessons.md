@@ -6,6 +6,7 @@ Every one of these happened on real lists. Each now has a rule and, where possib
 |---|---|
 | Fit was judged from LinkedIn descriptions, so wrong companies got in | A quote from a real page is required. The tools refuse LinkedIn and databases as proof |
 | Good companies were thrown away | Everything left out gets a second look, without seeing the first reason |
+| A company looked right on its own site but had been bought by a big group | The line writer and the quality checker both look for owners and closures |
 | Facts were invented | Every line has a quote, and the final check opens the page again to find it |
 | Old or undated events were called new | Recency rule, and stale words are errors |
 | Lines were abstract or clever | The five-year-old rule, and reading the whole email aloud |

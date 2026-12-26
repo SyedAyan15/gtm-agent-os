@@ -121,6 +121,7 @@ class Pipeline(unittest.TestCase):
         self.addCleanup(setattr, rw, 'get', real); out = os.path.join(self.t, 'pages'); os.mkdir(out)
         self.assertIn(rw.site({'id': 'kettle.test', 'website': 'kettle.test'}, out, rw.KINDS), ('ok', 'thin'))
         d = json.loads(slurp(os.path.join(out, 'kettle.test.json'))); self.assertIn(QUOTE, d['pages'][0]['text']); self.assertGreaterEqual(len(d['pages']), 3)
+        self.assertEqual(len(rw.spread([f'https://a.test/events/{i}' for i in range(40)] + ['https://a.test/our-long-locations-page'])), 7)
         self.assertEqual(rw.site({'id': 'gone', 'website': 'gone.test'}, out, rw.KINDS), 'error'); self.assertEqual(rw.site({'id': 'none', 'website': ''}, out, rw.KINDS), 'error')
 
     def test_setup_check(self):

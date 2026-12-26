@@ -15,6 +15,7 @@ What counts as a fit is different for every client. It is written in the client'
 - A LinkedIn or database description is a hint about where to look. **It never decides a verdict.** The tools refuse it as proof.
 - Every FIT has an exact quote and the address of the page it is on. The quote is copied word for word, in the page's own language.
 - If the website forwards to a site with a different name, it is proof only when a page links the two names.
+- When a brand belongs to a bigger group, judge the group that runs it, unless `fit.md` says otherwise. An investor or private equity fund that only owns shares is not such a group. Count sister sites only when a page shows they have the same owner.
 - Old pages are weak proof of what a company does today. Prefer dated, recent pages.
 
 ## How to work

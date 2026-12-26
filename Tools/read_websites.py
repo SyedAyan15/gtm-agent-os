@@ -1,6 +1,7 @@
 """Step 2. Open every company website and save the text of its most useful pages.
 python Tools/read_websites.py "<client>" "<list>"    reads every company in the list, skipping those already saved
 python Tools/read_websites.py --url <page> ...       prints single pages
+python Tools/read_websites.py --links <page>         prints every link on a page, to find better pages
 A site that refuses automated reading is recorded as an error. Nothing here works around it."""
 import collections, json, os, re, sys, time
 from concurrent.futures import ThreadPoolExecutor
@@ -12,7 +13,7 @@ try:
 except ImportError: stop('Python packages missing. Run: python -m pip install -r requirements.txt')
 HEAD = {'User-Agent': 'Mozilla/5.0 (compatible; GTM-Agent-OS/1.0)', 'Accept': 'text/html,application/xhtml+xml', 'Accept-Language': 'en;q=0.9,*;q=0.5'}
 KINDS = [('work', r'project|portfolio|case-stud|customer|client|our-work|/work|communit|propert|development|locations?\b'),
-         ('about', r'about|who-we-are|company|our-story|team'),
+         ('about', r'about|who-we-are|company|story|team'),
          ('offer', r'product|service|solution|what-we-do|capabilit|expertise|platform|pricing'),
          ('news', r'news|press|blog|media|insight|update'),
          ('current', r'coming-soon|launch|upcoming|opening|under-construction|now-|events?\b')]
@@ -34,20 +35,31 @@ def text(s, cap):
     title = s.title.get_text(' ', strip=True) if s.title else ''
     for t in s(['script', 'style', 'noscript', 'svg', 'iframe', 'template']): t.decompose()
     out, seen = [], set()
+    coord = re.compile(r'[\[(]?[-+]?\d{1,3}\.\d{2,}\s*,\s*[-+]?\d{1,3}\.\d{2,}[\])]?,?$|[-+]?\d{1,3}\.\d{4,}$')
     for l in s.get_text('\n').split('\n'):
         l = re.sub(r'\s+', ' ', l).strip()
-        if len(l) < 3 or l.lower() in seen: continue
+        if len(l) < 3 or l.lower() in seen or coord.match(l): continue
         seen.add(l.lower()); out.append(l)
     body = ' / '.join(out)
     return f"TITLE: {title}\nMETA: {(meta or [''])[0][:400]}\n" + body[:cap] + (' [CUT]' if len(body) > cap else '')
 
-def links(s, base, host):
+def links(s, base, host, skip=SKIP):
     out = []
     for a in s.find_all('a', href=True):
         try: u = urljoin(base, a['href']).split('#')[0]
         except ValueError: continue
-        if u.startswith('http') and domain(u) == host and not re.search(SKIP, u.lower()): out.append((u, a.get_text(' ', strip=True)))
+        if u.startswith('http') and domain(u) == host and not re.search(skip, u.lower()): out.append((u, a.get_text(' ', strip=True)))
     return out
+
+def top(u): return urlparse(u).path.lower().strip('/').split('/')[0]
+
+def spread(urls, each=6, most=50):
+    """Short addresses first, and only a few from each section, so 40 event pages cannot hide the rest."""
+    n, out = collections.Counter(), []
+    for u in sorted(urls, key=len):
+        n[top(u)] += 1
+        if n[top(u)] <= each: out.append(u)
+    return out[:most]
 
 def site(c, folder, kinds):
     path = os.path.join(folder, re.sub(r'[^\w.-]', '_', c['id']) + '.json')
@@ -67,15 +79,14 @@ def site(c, folder, kinds):
             if host != d: res['forwards_to'] = host
             res['pages'].append({'kind': 'home', 'url': end, 'text': text(s, 12000)})
             for kind, rx in kinds:
-                m = [u for u, t in L if u.rstrip('/') not in used and re.search(rx, (urlparse(u).path + ' ' + t).lower())]
+                m = [u for u, t in L if u.rstrip('/') not in used and re.search(rx, (urlparse(u).path + ' ' + t.replace(' ', '-')).lower())]
                 if not m: continue
-                u = min(m, key=len); used.add(u.rstrip('/'))
+                u = min(m, key=lambda x: (not re.search(rx, '/' + top(x)), len(x))); used.add(u.rstrip('/'))
                 try:
                     f, p = get(u); L += links(p, f, host)
                     res['pages'].append({'kind': kind, 'url': f, 'text': text(p, 10000)})
                 except Exception: pass
-            rx = '|'.join(k[1] for k in kinds)
-            res['more_links'] = sorted({u for u, t in L if u.rstrip('/') not in used and re.search(rx, u.lower())}, key=len)[:40]
+            res['more_links'] = spread({u for u, t in L if u.rstrip('/') not in used})
             if sum(len(p['text']) for p in res['pages']) < 500: res['thin'] = True
         except Exception as e: res['error'] = f'could not read the page: {type(e).__name__}'
     with open(path + '.tmp', 'w', encoding='utf-8') as f: json.dump(res, f, ensure_ascii=False, indent=1)
@@ -87,6 +98,11 @@ if __name__ == '__main__':
         for u in sys.argv[2:]:
             try: f, s = get(u); print('##', f, '\n' + text(s, 20000))
             except Exception as e: print('##', u, 'ERROR', str(e)[:160])
+        raise SystemExit
+    if len(sys.argv) == 3 and sys.argv[1] == '--links':
+        try: f, s = get(sys.argv[2])
+        except Exception as e: stop(f'{sys.argv[2]}: {str(e)[:160]}')
+        for u, t in dict(links(s, f, domain(f), r'\.(jpe?g|png|gif|svg|webp|zip|mp4)$')).items(): print(u, '|', t[:80])
         raise SystemExit
     if len(sys.argv) != 3: raise SystemExit(__doc__)
     cfg = config(sys.argv[1]); W = work(sys.argv[1], sys.argv[2]); folder = os.path.join(W, 'pages')
